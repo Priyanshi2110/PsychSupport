@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS psyss_db;
+USE psyss_db;
+
+CREATE TABLE users (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE,
+  password VARCHAR(255),
+  name VARCHAR(255),
+  role VARCHAR(50)
+);
+
+CREATE TABLE forum_posts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  author VARCHAR(255),
+  author_id VARCHAR(255),
+  text TEXT,
+  flags INT DEFAULT 0,
+  removed BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE appointments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(255),
+  counselor VARCHAR(255),
+  time TIMESTAMP,
+  status VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE resources (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(500),
+  type VARCHAR(50),
+  category VARCHAR(100),
+  description TEXT,
+  link VARCHAR(1000)
+);
